@@ -111,6 +111,19 @@ void Application::Update(double /*dt*/)
         log::Info("Escape pressed, exiting");
         m_running = false;
     }
+    for (std::size_t i = 0; i < static_cast<std::size_t>(Key::Count); ++i) {
+        const Key key = static_cast<Key>(i);
+        if (m_input.WasKeyPressed(key)) {
+            log::Info("Key {} pressed", static_cast<int>(key));
+        }
+        if (m_input.WasKeyReleased(key)) {
+            log::Info("Key {} released", static_cast<int>(key));
+        }
+        if (m_input.IsKeyDown(key)) {
+            log::Info("Key {} is held down", static_cast<int>(key));
+        }
+        
+    }
 }
 
 void Application::Render()
