@@ -1,5 +1,4 @@
-#include "input/Input.hpp"
-
+#include "input/Keyboard.hpp"
 #include <SDL3/SDL.h>
 
 namespace iskra {
@@ -46,19 +45,13 @@ Key ToKey(SDL_Scancode scancode)
         case SDL_SCANCODE_F10:    return Key::F10;
         case SDL_SCANCODE_F11:    return Key::F11;
         case SDL_SCANCODE_F12:    return Key::F12;
-        /*
-        case SDL_GAMEPAD_BUTTON_DPAD_UP: return Key::JoystickDPADUp; // placeholder for future gamepad support
-        case SDL_GAMEPAD_BUTTON_DPAD_DOWN: return Key::JoystickDPADDown; // placeholder for future gamepad support
-        case SDL_GAMEPAD_BUTTON_DPAD_LEFT: return Key::JoystickDPADLeft; // placeholder for future gamepad support
-        case SDL_GAMEPAD_BUTTON_DPAD_RIGHT: return Key::JoystickDPADRight; // placeholder for future gamepad support
-        */
         default:                  return Key::Unknown;
     }
 }
 
 } // namespace
 
-void Input::BeginFrame()
+void Keyboard::BeginFrame()
 {
     for (KeyState& state : m_keys) {
         state.pressed = false;
@@ -66,7 +59,7 @@ void Input::BeginFrame()
     }
 }
 
-void Input::HandleEvent(const SDL_Event& event)
+void Keyboard::HandleEvent(const SDL_Event& event)
 {
     switch (event.type) {
 /* For future gamepad support: SDL_EVENT_JOYSTICK_BUTTON_DOWN and SDL_EVENT_JOYSTICK_BUTTON_UP are not used yet, but they will be needed when the engine supports gamepads. The code below is a placeholder for that future support.
@@ -142,8 +135,8 @@ void Input::HandleEvent(const SDL_Event& event)
     }
 }
 
-bool Input::IsKeyDown(Key key)      const { return m_keys[Index(key)].down; }
-bool Input::WasKeyPressed(Key key)  const { return m_keys[Index(key)].pressed; }
-bool Input::WasKeyReleased(Key key) const { return m_keys[Index(key)].released; }
+bool Keyboard::IsKeyDown(Key key)      const { return m_keys[Index(key)].down; }
+bool Keyboard::WasKeyPressed(Key key)  const { return m_keys[Index(key)].pressed; }
+bool Keyboard::WasKeyReleased(Key key) const { return m_keys[Index(key)].released; }
 
 } // namespace iskra

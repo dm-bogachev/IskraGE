@@ -21,14 +21,14 @@ std::mutex g_writeMutex; // keeps lines from different threads from interleaving
 constexpr const char* LevelName(Level level)
 {
     switch (level) {
-        case Level::Trace: return "TRACE";
-        case Level::Debug: return "DEBUG";
-        case Level::Info:  return "INFO ";
-        case Level::Warn:  return "WARN ";
-        case Level::Error: return "ERROR";
+        case Level::Trace:    return "TRACE";
+        case Level::Debug:    return "DEBUG";
+        case Level::Info:     return "INFO ";
+        case Level::Warn:     return "WARN ";
+        case Level::Error:    return "ERROR";
         case Level::Critical: return "CRIT ";
     }
-    return "?????";
+    return "NONE "; // should never happen, but avoids compiler warning
 }
 const auto g_startTime = std::chrono::steady_clock::now();
 

@@ -25,7 +25,10 @@ add_executable(iskra
     src/main.cpp
     src/app/Application.cpp
     src/core/Log.cpp
-    src/input/Input.cpp
+    src/input/Input.hpp
+    src/input/Mouse.cpp
+    src/input/Keyboard.cpp
+    src/input/Key.hpp
 )
 
 target_include_directories(iskra PRIVATE src)
