@@ -23,15 +23,17 @@ int main(int /*argc*/, char** /*argv*/)
     bool running = true;
     while (running) {
         SDL_Event event;
-        // SDL_WaitEvent блокирует поток до прихода события: пока окно пустое,
-        // не нужно жечь процессор. В игровом цикле мы позже заменим его на SDL_PollEvent.
+        // SDL_WaitEvent is blocking, so it won't burn CPU cycles while waiting for events.
+        // We don't want to burn CPU cycles in the game loop, so we'll replace this with SDL_PollEvent later.
         if (SDL_WaitEvent(&event)) {
             if (event.type == SDL_EVENT_QUIT) {
                 running = false;
             }
             if (event.type == SDL_EVENT_KEY_DOWN) {
-                SDL_Log("Key down: scancode=%d, keycode=%d", event.key.key, event.key.scancode);
-                if (event.key.key == SDLK_ESCAPE) {
+                SDL_Log("Key down: key='%s', scancode='%s'",
+                        SDL_GetKeyName(event.key.key),
+                        SDL_GetScancodeName(event.key.scancode));
+                if (event.key.scancode == SDL_SCANCODE_ESCAPE) {
                     SDL_Log("Escape pressed, exiting.");
                     running = false;
                 }

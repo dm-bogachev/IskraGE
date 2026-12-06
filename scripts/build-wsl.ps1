@@ -1,6 +1,6 @@
 param(
     [string] $Config = 'Debug',
-    [string] $Distro = ''          # empty = дистрибутив WSL по умолчанию
+    [string] $Distro = ''          # empty = default WSL distro, otherwise the name of the distro to use (e.g. Ubuntu-22.04)
 )
 $ErrorActionPreference = 'Stop'
 
