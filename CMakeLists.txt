@@ -21,12 +21,19 @@ list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake")
 
 include(Dependencies)
 
-add_executable(iskra src/main.cpp)
+add_executable(iskra
+    src/main.cpp
+    src/app/Application.cpp
+    src/core/Log.cpp
+    src/input/Input.cpp
+)
+
+target_include_directories(iskra PRIVATE src)
 target_link_libraries(iskra PRIVATE SDL3::SDL3)
 
 # Compiler warnings: catch errors at an early stage.
 if(MSVC)
-    target_compile_options(iskra PRIVATE /W4)
+    target_compile_options(iskra PRIVATE /W4 /w45038)
 else()
     target_compile_options(iskra PRIVATE -Wall -Wextra -Wpedantic)
 endif()
