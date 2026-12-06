@@ -25,6 +25,7 @@ Application::SdlGuard::~SdlGuard() {
 }
 
 void Application::WindowDeleter::operator()(SDL_Window* window) const noexcept {
+    log::Info("Window destroyed");
     SDL_DestroyWindow(window);
 }
 
@@ -118,7 +119,7 @@ void Application::Update(double /*dt*/) {
     }
     */
     if (m_input.GetKeyboard().WasKeyPressed(Key::F1)) {
-        if (SDL_SetWindowRelativeMouseMode(m_window.get(), !SDL_GetWindowRelativeMouseMode(m_window.get())) != 0) {
+        if (SDL_SetWindowRelativeMouseMode(m_window.get(), !SDL_GetWindowRelativeMouseMode(m_window.get()))) {
             log::Warn("Failed to set window relative mouse mode");
         }
     }
