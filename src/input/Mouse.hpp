@@ -12,8 +12,8 @@ enum class MouseButton : std::uint8_t {
     Left,
     Middle,
     Right,
-    X1, // "back" side button
-    X2, // "forward" side button
+    X1,   // "back" side button
+    X2,   // "forward" side button
     Count // must stay last: it is the number of buttons, not a real button
 };
 
@@ -44,8 +44,8 @@ public:
 
 private:
     struct ButtonState {
-        bool down     = false;
-        bool pressed  = false;
+        bool down = false;
+        bool pressed = false;
         bool released = false;
     };
 

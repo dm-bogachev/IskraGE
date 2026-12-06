@@ -1,7 +1,8 @@
 #pragma once
 
-#include <memory>
 #include "input/Input.hpp"
+
+#include <memory>
 
 struct SDL_Window; // forward declaration: SDL headers do not leak into users of this header
 
@@ -42,10 +43,10 @@ private:
 
     // ORDER MATTERS: members are destroyed in reverse order of declaration.
     // The window must be destroyed BEFORE SDL_Quit, so m_sdl is declared first.
-    SdlGuard  m_sdl;
+    SdlGuard m_sdl;
     WindowPtr m_window;
-    Input     m_input;
-    bool      m_running = true;
+    Input m_input;
+    bool m_running = true;
 };
 
 } // namespace iskra

@@ -3,8 +3,7 @@
 
 #include <exception>
 
-int main(int /*argc*/, char** /*argv*/)
-{
+int main(int /*argc*/, char** /*argv*/) {
     try {
         iskra::Application app;
         app.Run();

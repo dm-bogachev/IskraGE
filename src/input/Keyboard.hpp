@@ -1,8 +1,9 @@
 #pragma once
 
+#include "input/Key.hpp"
+
 #include <array>
 #include <cstddef>
-#include "input/Key.hpp"
 
 union SDL_Event; // forward declaration: SDL headers do not leak into users of Keyboard
 
@@ -33,8 +34,8 @@ public:
 
 private:
     struct KeyState {
-        bool down    = false; // level: is the key held right now
-        bool pressed = false; // edge: went down during this frame
+        bool down = false;     // level: is the key held right now
+        bool pressed = false;  // edge: went down during this frame
         bool released = false; // edge: went up during this frame
     };
 
