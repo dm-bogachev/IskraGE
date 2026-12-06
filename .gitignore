@@ -1,0 +1,14 @@
+# Сборка
+build/
+
+# Зависимости: скачиваются автоматически, в репозитории не хранятся
+download/*
+external/*
+!download/.gitkeep
+!external/.gitkeep
+
+# IDE
+.vs/
+.vscode/
+.idea/
+CMakeUserPresets.json
