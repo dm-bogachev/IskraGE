@@ -490,8 +490,7 @@ IskraGE/
         Platforms.cmake
         CompilerOptions.cmake
 
-    download/
-        dependency-archives/
+    download/    # кэш архивов FetchContent
 
     external/
         SDL/

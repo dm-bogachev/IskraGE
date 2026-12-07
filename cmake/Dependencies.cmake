@@ -37,6 +37,8 @@ FetchContent_Declare(
 
 # ---------- Vulkan-Headers ----------
 set(ISKRA_VULKAN_SDK_VERSION "1.4.357.0")
+
+# No official checksum: computed locally from GitHub's tag archive on Windows and WSL
 set(ISKRA_VULKAN_HEADERS_SHA256 "bc7925a17854a9bac9433309e8df88a701ef1d49d2020fff6db9407b637ea840")
 
 set(VULKAN_HEADERS_ENABLE_TESTS   OFF CACHE BOOL "" FORCE)
@@ -55,8 +57,8 @@ FetchContent_Declare(
 )
 
 # ---------- volk ----------
+# No official checksum: computed locally from GitHub's tag archive on Windows and WSL
 set(ISKRA_VOLK_SHA256 "35a315405eb3817959f478c0c3860034b36b0a4c7a2fa4a41f98a8396aedf603")
-
 set(VOLK_HEADERS_ONLY    ON  CACHE BOOL "" FORCE)
 set(VOLK_PULL_IN_VULKAN  OFF CACHE BOOL "" FORCE)
 
