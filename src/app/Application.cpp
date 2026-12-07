@@ -35,10 +35,11 @@ Application::WindowPtr Application::MakeWindow() {
     log::Info("Creating window");
     // Use API Vulkan for the renderer
     WindowPtr window(SDL_CreateWindow("IskraGE", 1280, 720, SDL_WINDOW_VULKAN));
-    SDL_SetWindowBordered(window.get(), true);
+
     if (!window) {
         throw std::runtime_error(std::string("SDL_CreateWindow failed: ") + SDL_GetError());
     }
+
     return window;
 }
 

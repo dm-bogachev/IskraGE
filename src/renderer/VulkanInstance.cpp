@@ -5,11 +5,43 @@
 #include <volk.h>
 
 #include <cstdint>
-#include <limits>
 #include <stdexcept>
 #include <string>
 
 namespace iskra::renderer {
+
+namespace {
+
+const char* VkResultName(VkResult result) {
+    switch (result) {
+    case VK_ERROR_INCOMPATIBLE_DRIVER:
+        return "VK_ERROR_INCOMPATIBLE_DRIVER";
+    case VK_ERROR_EXTENSION_NOT_PRESENT:
+        return "VK_ERROR_EXTENSION_NOT_PRESENT";
+    case VK_ERROR_LAYER_NOT_PRESENT:
+        return "VK_ERROR_LAYER_NOT_PRESENT";
+    case VK_ERROR_INITIALIZATION_FAILED:
+        return "VK_ERROR_INITIALIZATION_FAILED";
+    case VK_ERROR_OUT_OF_HOST_MEMORY:
+        return "VK_ERROR_OUT_OF_HOST_MEMORY";
+    default:
+        return nullptr;
+    }
+}
+
+void Check(VkResult result, const char* what) {
+    if (result == VK_SUCCESS) {
+        return;
+    }
+
+    const char* resultName = VkResultName(result);
+    const std::string description = resultName != nullptr
+                                        ? resultName
+                                        : "VkResult " + std::to_string(static_cast<int>(result));
+    throw std::runtime_error(std::string(what) + " failed with " + description);
+}
+
+} // namespace
 
 VulkanInstance::VulkanInstance(ProcAddress getInstanceProcAddr, std::span<const char* const> extensions) {
     const auto typedGetInstanceProcAddr = reinterpret_cast<PFN_vkGetInstanceProcAddr>(getInstanceProcAddr);
@@ -20,21 +52,16 @@ VulkanInstance::VulkanInstance(ProcAddress getInstanceProcAddr, std::span<const 
     volkInitializeCustom(typedGetInstanceProcAddr);
 
     std::uint32_t instanceVersion = VK_API_VERSION_1_0;
-    if (vkEnumerateInstanceVersion != nullptr) {
-        const VkResult result = vkEnumerateInstanceVersion(&instanceVersion);
-        if (result != VK_SUCCESS) {
-            throw std::runtime_error("vkEnumerateInstanceVersion failed with VkResult " +
-                                     std::to_string(static_cast<int>(result)));
-        }
-    } else {
-        log::Warn("vkEnumerateInstanceVersion is unavailable; assuming Vulkan 1.0");
+    if (vkEnumerateInstanceVersion == nullptr) {
+        throw std::runtime_error("Vulkan loader is too old, Vulkan 1.3 is required");
     }
+    Check(vkEnumerateInstanceVersion(&instanceVersion), "vkEnumerateInstanceVersion");
 
     log::Info("Vulkan loader supports API version: {}.{}.{}", VK_API_VERSION_MAJOR(instanceVersion),
               VK_API_VERSION_MINOR(instanceVersion), VK_API_VERSION_PATCH(instanceVersion));
 
-    if (extensions.size() > std::numeric_limits<std::uint32_t>::max()) {
-        throw std::length_error("vkCreateInstance received too many extensions");
+    if (instanceVersion < VK_API_VERSION_1_3) {
+        throw std::runtime_error("Vulkan loader is too old, Vulkan 1.3 is required");
     }
 
     VkApplicationInfo applicationInfo{};
@@ -52,16 +79,13 @@ VulkanInstance::VulkanInstance(ProcAddress getInstanceProcAddr, std::span<const 
     createInfo.ppEnabledExtensionNames = extensions.data();
 
     VkInstance instance = VK_NULL_HANDLE;
-    const VkResult result = vkCreateInstance(&createInfo, nullptr, &instance);
-    if (result != VK_SUCCESS) {
-        throw std::runtime_error("vkCreateInstance failed with VkResult " +
-                                 std::to_string(static_cast<int>(result)));
-    }
+    Check(vkCreateInstance(&createInfo, nullptr, &instance), "vkCreateInstance");
 
     try {
+        // Keep this first: it loads vkDestroyInstance, which the catch block needs for cleanup.
         volkLoadInstance(instance);
 
-        log::Info("Vulkan instance API version: {}.{}.{}", VK_API_VERSION_MAJOR(applicationInfo.apiVersion),
+        log::Info("Requested Vulkan API version: {}.{}.{}", VK_API_VERSION_MAJOR(applicationInfo.apiVersion),
                   VK_API_VERSION_MINOR(applicationInfo.apiVersion), VK_API_VERSION_PATCH(applicationInfo.apiVersion));
         for (const char* extension : extensions) {
             log::Info("Enabled Vulkan instance extension: {}", extension);

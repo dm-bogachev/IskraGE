@@ -12,6 +12,7 @@ public:
     using ProcAddress = void (*)();
 
     // Throws std::runtime_error if instance creation fails.
+    // The extensions span is consumed during construction and is not retained; callers may pass a temporary vector.
     VulkanInstance(ProcAddress getInstanceProcAddr, std::span<const char* const> extensions);
     ~VulkanInstance();
     VulkanInstance(const VulkanInstance&) = delete;
