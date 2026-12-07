@@ -1,9 +1,9 @@
 #include "app/Application.hpp"
 
 #include "core/Log.hpp"
+#include "platform/SDLVulkan.hpp"
 
 #include <SDL3/SDL.h>
-#include <volk.h>
 
 #include <chrono>
 #include <stdexcept>
@@ -35,6 +35,7 @@ Application::WindowPtr Application::MakeWindow() {
     log::Info("Creating window");
     // Use API Vulkan for the renderer
     WindowPtr window(SDL_CreateWindow("IskraGE", 1280, 720, SDL_WINDOW_VULKAN));
+    SDL_SetWindowBordered(window.get(), true);
     if (!window) {
         throw std::runtime_error(std::string("SDL_CreateWindow failed: ") + SDL_GetError());
     }
@@ -43,29 +44,11 @@ Application::WindowPtr Application::MakeWindow() {
 
 // If MakeWindow() throws, the already constructed m_sdl is destroyed automatically
 // (SDL_Quit is called). This is the main benefit of RAII.
-Application::Application() : m_sdl(), m_window(MakeWindow()) {
-    // TODO(tech debt): Move Vulkan initialization and version logging to VulkanInstance.
-    const auto getInstanceProcAddr = reinterpret_cast<PFN_vkGetInstanceProcAddr>(m_vulkanLibrary.GetInstanceProcAddr());
-    // if (getInstanceProcAddr == nullptr) {
-    //     throw std::runtime_error("vkGetInstanceProcAddr is not available");
-    // }
-
-    volkInitializeCustom(getInstanceProcAddr);
-
-    uint32_t instanceVersion = VK_API_VERSION_1_0;
-    if (vkEnumerateInstanceVersion != nullptr) {
-        const VkResult result = vkEnumerateInstanceVersion(&instanceVersion);
-        if (result != VK_SUCCESS) {
-            throw std::runtime_error("vkEnumerateInstanceVersion failed with VkResult " +
-                                     std::to_string(static_cast<int>(result)));
-        }
-    } else {
-        log::Warn("vkEnumerateInstanceVersion is unavailable; assuming Vulkan 1.0");
-    }
-
-    log::Info("Vulkan instance version: {}.{}.{}", VK_API_VERSION_MAJOR(instanceVersion),
-              VK_API_VERSION_MINOR(instanceVersion), VK_API_VERSION_PATCH(instanceVersion));
-}
+Application::Application()
+    : m_sdl(),
+      m_vulkanLibrary(),
+      m_window(MakeWindow()),
+      m_vulkanInstance(m_vulkanLibrary.GetInstanceProcAddr(), platform::GetVulkanInstanceExtensions()) {}
 
 void Application::Run() {
     using Clock = std::chrono::steady_clock;

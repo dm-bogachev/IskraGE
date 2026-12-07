@@ -1,8 +1,8 @@
 #pragma once
 
 #include "input/Input.hpp"
-#include "volk.h"
 #include "platform/VulkanLibrary.hpp"
+#include "renderer/VulkanInstance.hpp"
 
 #include <memory>
 
@@ -43,13 +43,13 @@ private:
     void Update(double dt);
     void Render();
 
-    // ORDER MATTERS: members are constructed in declaration order and destroyed in reverse.
-    // VulkanLibrary requires initialized SDL, and the Vulkan window requires the loaded library.
-    
+    // Order is SDL -> Vulkan loader -> window -> instance -> future surface.
+    // Reverse destruction then releases a surface before its window and instance dependencies.
     SdlGuard m_sdl;
     platform::VulkanLibrary m_vulkanLibrary;
     WindowPtr m_window;
-    
+    renderer::VulkanInstance m_vulkanInstance;
+
     Input m_input;
     bool m_running = true;
 };

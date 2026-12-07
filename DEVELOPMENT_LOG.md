@@ -182,7 +182,7 @@
 - Vulkan-Headers используется как интерфейсная цель с заголовками; volk настроен в header-only режиме без реализации и автоматического подключения Vulkan loader.
 - Для обеих библиотек закреплён общий SDK-тег в `cmake/Dependencies.cmake`; архивы проверены по SHA256 независимо в Windows и WSL.
 - Проверка на чистой машине и повторное использование кэша `download/` пройдены.
-- Smoke test `VK_HEADER_VERSION` был временным и удалён из `Application.cpp`; оставшуюся инициализацию Vulkan нужно перенести в `renderer/` вместе с Vulkan-кодом.
+- Временный smoke test `VK_HEADER_VERSION` удалён из `Application.cpp`; инициализация Vulkan перенесена из `Application` в `renderer::VulkanInstance`.
 
 ### RAII и обработка ошибок
 

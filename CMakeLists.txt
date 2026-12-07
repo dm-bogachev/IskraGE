@@ -30,6 +30,10 @@ add_executable(iskra
     src/input/Keyboard.cpp
     src/input/Key.hpp
     src/renderer/VolkImpl.cpp
+    src/renderer/VulkanInstance.cpp
+    src/renderer/VulkanInstance.hpp
+    src/platform/SDLVulkan.cpp
+    src/platform/SDLVulkan.hpp
     src/platform/VulkanLibrary.cpp
     src/platform/VulkanLibrary.hpp
 )
