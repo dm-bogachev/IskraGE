@@ -2,13 +2,8 @@
 
 #include "core/Log.hpp"
 
-// #ifndef VK_NO_PROTOTYPES
-// #define VK_NO_PROTOTYPES
-// #endif
-
 #include <SDL3/SDL.h>
 #include <volk.h>
-#include <vulkan/vulkan.h>
 
 #include <chrono>
 #include <stdexcept>
@@ -77,8 +72,6 @@ void Application::Run() {
 
     log::Info("Entering main loop");
     auto previous = Clock::now();
-
-    log::Info("Vulkan header version: {}", VK_HEADER_VERSION);
 
     while (m_running) {
         const auto now = Clock::now();
