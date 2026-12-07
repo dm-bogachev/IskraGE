@@ -3,6 +3,7 @@
 #include "core/Log.hpp"
 
 #include <SDL3/SDL.h>
+#include <vulkan/vulkan.h>
 
 #include <chrono>
 #include <stdexcept>
@@ -50,6 +51,8 @@ void Application::Run() {
 
     log::Info("Entering main loop");
     auto previous = Clock::now();
+
+    log::Info("Vulkan header version: {}", VK_HEADER_VERSION);
 
     while (m_running) {
         const auto now = Clock::now();

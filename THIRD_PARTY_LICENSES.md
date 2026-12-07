@@ -1,5 +1,7 @@
 # External components
 
-| Component | Version | License  | Source                            |
-|-----------|---------|----------|-----------------------------------|
-| SDL3      |  3.4.22 | zlib     | https://github.com/libsdl-org/SDL |
+| Component      | License           | Source                                         |
+|----------------|-------------------|------------------------------------------------|
+| SDL3           | zlib              | https://github.com/libsdl-org/SDL              |
+| Vulkan-Headers | Apache-2.0 or MIT | https://github.com/KhronosGroup/Vulkan-Headers |
+| volk           | MIT               | https://github.com/zeux/volk                  |

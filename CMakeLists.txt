@@ -33,6 +33,7 @@ add_executable(iskra
 
 target_include_directories(iskra PRIVATE src)
 target_link_libraries(iskra PRIVATE SDL3::SDL3)
+target_link_libraries(iskra PRIVATE Vulkan::Headers volk::volk_headers)
 
 # Compiler warnings: catch errors at an early stage.
 if(MSVC)

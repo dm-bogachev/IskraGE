@@ -31,8 +31,44 @@ FetchContent_Declare(
     SDL3
     URL      https://github.com/libsdl-org/SDL/releases/download/release-${ISKRA_SDL_VERSION}/SDL3-${ISKRA_SDL_VERSION}.zip
     URL_HASH SHA256=${ISKRA_SDL_SHA256}
-    DOWNLOAD_DIR ${CMAKE_SOURCE_DIR}/download   # cache for archives
-    SOURCE_DIR   ${CMAKE_SOURCE_DIR}/external/SDL  # unpacked source files
+    DOWNLOAD_DIR ${CMAKE_SOURCE_DIR}/download
+    SOURCE_DIR   ${CMAKE_SOURCE_DIR}/external/SDL
 )
 
-FetchContent_MakeAvailable(SDL3)
+# ---------- Vulkan-Headers ----------
+set(ISKRA_VULKAN_SDK_VERSION "1.4.357.0")
+set(ISKRA_VULKAN_HEADERS_SHA256 "bc7925a17854a9bac9433309e8df88a701ef1d49d2020fff6db9407b637ea840")
+
+set(VULKAN_HEADERS_ENABLE_TESTS   OFF CACHE BOOL "" FORCE)
+set(VULKAN_HEADERS_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
+set(VULKAN_HEADERS_ENABLE_MODULE  OFF CACHE BOOL "" FORCE)
+
+iskra_check_sha256(Vulkan-Headers "${ISKRA_VULKAN_HEADERS_SHA256}")
+
+FetchContent_Declare(
+    VulkanHeaders
+    URL      https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/vulkan-sdk-${ISKRA_VULKAN_SDK_VERSION}.zip
+    URL_HASH SHA256=${ISKRA_VULKAN_HEADERS_SHA256}
+    DOWNLOAD_DIR ${CMAKE_SOURCE_DIR}/download
+    SOURCE_DIR   ${CMAKE_SOURCE_DIR}/external/Vulkan-Headers
+    DOWNLOAD_NAME Vulkan-Headers-${ISKRA_VULKAN_SDK_VERSION}.zip
+)
+
+# ---------- volk ----------
+set(ISKRA_VOLK_SHA256 "35a315405eb3817959f478c0c3860034b36b0a4c7a2fa4a41f98a8396aedf603")
+
+set(VOLK_HEADERS_ONLY    ON  CACHE BOOL "" FORCE)
+set(VOLK_PULL_IN_VULKAN  OFF CACHE BOOL "" FORCE)
+
+iskra_check_sha256(volk "${ISKRA_VOLK_SHA256}")
+
+FetchContent_Declare(
+    volk
+    URL      https://github.com/zeux/volk/archive/refs/tags/vulkan-sdk-${ISKRA_VULKAN_SDK_VERSION}.zip
+    URL_HASH SHA256=${ISKRA_VOLK_SHA256}
+    DOWNLOAD_DIR ${CMAKE_SOURCE_DIR}/download
+    SOURCE_DIR   ${CMAKE_SOURCE_DIR}/external/volk
+    DOWNLOAD_NAME volk-${ISKRA_VULKAN_SDK_VERSION}.zip
+)
+
+FetchContent_MakeAvailable(SDL3 VulkanHeaders volk)
