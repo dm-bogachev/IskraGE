@@ -29,6 +29,9 @@ add_executable(iskra
     src/input/Mouse.cpp
     src/input/Keyboard.cpp
     src/input/Key.hpp
+    src/renderer/VolkImpl.cpp
+    src/platform/VulkanLibrary.cpp
+    src/platform/VulkanLibrary.hpp
 )
 
 target_include_directories(iskra PRIVATE src)

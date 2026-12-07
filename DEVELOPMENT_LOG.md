@@ -50,7 +50,8 @@
 - Vulkan-Headers подключаются через `FetchContent`; функции Vulkan предоставляются volk в header-only режиме.
 - Для загрузки функций Vulkan будет использоваться системный loader; проект его не линкует и не поставляет.
 - Vulkan-Headers и volk используют общий SDK-тег, версия и SHA256 которого задаются только в `cmake/Dependencies.cmake`.
-- Типы Vulkan остаются внутри `renderer/`; минимальная версия Vulkan (`apiVersion`) пока не выбрана и будет определена на шаге 2.2 после изучения gpuinfo.org и Steam Hardware Survey.
+- Типы Vulkan остаются внутри `renderer/`; базовая версия Vulkan — 1.3, поддержку проверять на уровне физического устройства, а версию instance выводить в лог.
+- Дата пересмотра базовой версии: после проверки данных на vulkan.gpuinfo.org.
 
 ### Лицензия
 
@@ -180,7 +181,6 @@
 - Vulkan-Headers используется как интерфейсная цель с заголовками; volk настроен в header-only режиме без реализации и автоматического подключения Vulkan loader.
 - Для обеих библиотек закреплён общий SDK-тег в `cmake/Dependencies.cmake`; архивы проверены по SHA256 независимо в Windows и WSL.
 - Добавлен smoke test `VK_HEADER_VERSION` через логгер.
-- Минимальная версия Vulkan API не выбрана; решение отложено до шага 2.2 после проверки gpuinfo.org и Steam Hardware Survey.
 
 ### RAII и обработка ошибок
 

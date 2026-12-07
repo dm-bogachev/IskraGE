@@ -2,8 +2,13 @@
 
 #include "core/Log.hpp"
 
+#ifndef VK_NO_PROTOTYPES
+#define VK_NO_PROTOTYPES
+#endif
+
 #include <SDL3/SDL.h>
 #include <vulkan/vulkan.h>
+#include <volk.h>
 
 #include <chrono>
 #include <stdexcept>
@@ -33,18 +38,40 @@ void Application::WindowDeleter::operator()(SDL_Window* window) const noexcept {
 // Not named CreateWindow on purpose: that is a macro in the Windows API headers.
 Application::WindowPtr Application::MakeWindow() {
     log::Info("Creating window");
-    // No graphics API flag yet: Vulkan will be added together with the renderer.
-    WindowPtr window(SDL_CreateWindow("IskraGE", 1280, 720, SDL_WINDOW_RESIZABLE));
+    // Use API Vulkan for the renderer
+    WindowPtr window(SDL_CreateWindow("IskraGE", 1280, 720, SDL_WINDOW_VULKAN));
     if (!window) {
         throw std::runtime_error(std::string("SDL_CreateWindow failed: ") + SDL_GetError());
     }
     return window;
 }
 
-// The whole initialization is in the member initializer list, the body is empty.
 // If MakeWindow() throws, the already constructed m_sdl is destroyed automatically
 // (SDL_Quit is called). This is the main benefit of RAII.
-Application::Application() : m_sdl(), m_window(MakeWindow()) {}
+Application::Application() : m_sdl(), m_window(MakeWindow()) {
+    // TODO(tech debt): Move Vulkan initialization and version logging to VulkanInstance.
+    const auto getInstanceProcAddr =
+        reinterpret_cast<PFN_vkGetInstanceProcAddr>(m_vulkanLibrary.GetInstanceProcAddr());
+    if (getInstanceProcAddr == nullptr) {
+        throw std::runtime_error("vkGetInstanceProcAddr is not available");
+    }
+
+    volkInitializeCustom(getInstanceProcAddr);
+
+    uint32_t instanceVersion = VK_API_VERSION_1_0;
+    if (vkEnumerateInstanceVersion != nullptr) {
+        const VkResult result = vkEnumerateInstanceVersion(&instanceVersion);
+        if (result != VK_SUCCESS) {
+            throw std::runtime_error("vkEnumerateInstanceVersion failed with VkResult " +
+                                     std::to_string(static_cast<int>(result)));
+        }
+    } else {
+        log::Warn("vkEnumerateInstanceVersion is unavailable; assuming Vulkan 1.0");
+    }
+
+    log::Info("Vulkan instance version: {}.{}.{}", VK_API_VERSION_MAJOR(instanceVersion),
+              VK_API_VERSION_MINOR(instanceVersion), VK_API_VERSION_PATCH(instanceVersion));
+}
 
 void Application::Run() {
     using Clock = std::chrono::steady_clock;

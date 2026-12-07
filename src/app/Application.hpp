@@ -1,6 +1,7 @@
 #pragma once
 
 #include "input/Input.hpp"
+#include "platform/VulkanLibrary.hpp"
 
 #include <memory>
 
@@ -46,6 +47,7 @@ private:
     
     SdlGuard m_sdl;
     WindowPtr m_window;
+    platform::VulkanLibrary m_vulkanLibrary;
     Input m_input;
     bool m_running = true;
 };
