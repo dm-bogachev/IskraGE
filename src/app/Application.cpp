@@ -2,13 +2,13 @@
 
 #include "core/Log.hpp"
 
-#ifndef VK_NO_PROTOTYPES
-#define VK_NO_PROTOTYPES
-#endif
+// #ifndef VK_NO_PROTOTYPES
+// #define VK_NO_PROTOTYPES
+// #endif
 
 #include <SDL3/SDL.h>
-#include <vulkan/vulkan.h>
 #include <volk.h>
+#include <vulkan/vulkan.h>
 
 #include <chrono>
 #include <stdexcept>
@@ -50,11 +50,10 @@ Application::WindowPtr Application::MakeWindow() {
 // (SDL_Quit is called). This is the main benefit of RAII.
 Application::Application() : m_sdl(), m_window(MakeWindow()) {
     // TODO(tech debt): Move Vulkan initialization and version logging to VulkanInstance.
-    const auto getInstanceProcAddr =
-        reinterpret_cast<PFN_vkGetInstanceProcAddr>(m_vulkanLibrary.GetInstanceProcAddr());
-    if (getInstanceProcAddr == nullptr) {
-        throw std::runtime_error("vkGetInstanceProcAddr is not available");
-    }
+    const auto getInstanceProcAddr = reinterpret_cast<PFN_vkGetInstanceProcAddr>(m_vulkanLibrary.GetInstanceProcAddr());
+    // if (getInstanceProcAddr == nullptr) {
+    //     throw std::runtime_error("vkGetInstanceProcAddr is not available");
+    // }
 
     volkInitializeCustom(getInstanceProcAddr);
 
@@ -114,6 +113,13 @@ void Application::ProcessEvents() {
             const int newWidth = event.window.data1;
             const int newHeight = event.window.data2;
             log::Info("Window resized to {}x{}", newWidth, newHeight);
+            break;
+        }
+
+        case SDL_EVENT_WINDOW_MOVED: {
+            const int newX = event.window.data1;
+            const int newY = event.window.data2;
+            log::Info("Window moved to ({}, {})", newX, newY);
             break;
         }
 

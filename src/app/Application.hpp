@@ -1,6 +1,7 @@
 #pragma once
 
 #include "input/Input.hpp"
+#include "volk.h"
 #include "platform/VulkanLibrary.hpp"
 
 #include <memory>
@@ -42,12 +43,13 @@ private:
     void Update(double dt);
     void Render();
 
-    // ORDER MATTERS: members are destroyed in reverse order of declaration.
-    // The window must be destroyed BEFORE SDL_Quit, so m_sdl is declared first.
+    // ORDER MATTERS: members are constructed in declaration order and destroyed in reverse.
+    // VulkanLibrary requires initialized SDL, and the Vulkan window requires the loaded library.
     
     SdlGuard m_sdl;
-    WindowPtr m_window;
     platform::VulkanLibrary m_vulkanLibrary;
+    WindowPtr m_window;
+    
     Input m_input;
     bool m_running = true;
 };

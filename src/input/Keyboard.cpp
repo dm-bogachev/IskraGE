@@ -96,49 +96,6 @@ void Keyboard::BeginFrame() {
 
 void Keyboard::HandleEvent(const SDL_Event& event) {
     switch (event.type) {
-        /* For future gamepad support: SDL_EVENT_JOYSTICK_BUTTON_DOWN and SDL_EVENT_JOYSTICK_BUTTON_UP are not used yet,
-           but they will be needed when the engine supports gamepads. The code below is a placeholder for that future
-           support.
-
-
-                case SDL_EVENT_JOYSTICK_BUTTON_DOWN:
-                    if (event.gbutton.button == SDL_GAMEPAD_BUTTON_DPAD_UP) {
-                        KeyState& state = m_keys[Index(Key::JoystickDPADUp)];
-                        state.down = true;
-                        state.pressed = true;
-                    } else if (event.gbutton.button == SDL_GAMEPAD_BUTTON_DPAD_DOWN) {
-                        KeyState& state = m_keys[Index(Key::JoystickDPADDown)];
-                        state.down = true;
-                        state.pressed = true;
-                    } else if (event.gbutton.button == SDL_GAMEPAD_BUTTON_DPAD_LEFT) {
-                        KeyState& state = m_keys[Index(Key::JoystickDPADLeft)];
-                        state.down = true;
-                        state.pressed = true;
-                    } else if (event.gbutton.button == SDL_GAMEPAD_BUTTON_DPAD_RIGHT) {
-                        KeyState& state = m_keys[Index(Key::JoystickDPADRight)];
-                        state.down = true;
-                        state.pressed = true;
-                    }
-
-                case SDL_EVENT_JOYSTICK_BUTTON_UP:
-                    if (event.gbutton.button == SDL_GAMEPAD_BUTTON_DPAD_UP) {
-                        KeyState& state = m_keys[Index(Key::JoystickDPADUp)];
-                        state.down = false;
-                        state.released = true;
-                    } else if (event.gbutton.button == SDL_GAMEPAD_BUTTON_DPAD_DOWN) {
-                        KeyState& state = m_keys[Index(Key::JoystickDPADDown)];
-                        state.down = false;
-                        state.released = true;
-                    } else if (event.gbutton.button == SDL_GAMEPAD_BUTTON_DPAD_LEFT) {
-                        KeyState& state = m_keys[Index(Key::JoystickDPADLeft)];
-                        state.down = false;
-                        state.released = true;
-                    } else if (event.gbutton.button == SDL_GAMEPAD_BUTTON_DPAD_RIGHT) {
-                        KeyState& state = m_keys[Index(Key::JoystickDPADRight)];
-                        state.down = false;
-                        state.released = true;
-                    }
-        */
     case SDL_EVENT_KEY_DOWN: {
         // While a key is held the OS sends repeated KEY_DOWN events (typing auto-repeat).
         // They are not new presses, so they must not set "pressed" again.
